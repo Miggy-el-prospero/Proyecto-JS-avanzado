@@ -1,0 +1,16 @@
+1. installa Bootstrap:
+npm install bootstrap@5.3.8
+
+2. Incomporar a Angular
+En angular.json, en style:
+    "styles": [
+              "src/styles.scss",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+            ],
+en scripts:
+    "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.js"
+            ]
+
+3. Iniciar el codigo

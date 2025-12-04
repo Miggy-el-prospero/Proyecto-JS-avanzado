@@ -1,0 +1,77 @@
+
+<div class="d-flex flex-column gap-2" id="prim">
+  <h1 class="text-primary my-3 text-center">Mi Tiendita</h1>
+
+  <p class="text-secondary fs-5 text-center">
+    Bienvenido a nuestra Mini Tienda con Angular. Aquí encontrarás una pequeña
+    selección de productos que puedas comprar.
+  </p>
+
+  <button
+    class="btn btn-lg btn-primary mx-auto d-block"
+    routerLink="/productos"
+  >
+    VER MÁS
+  </button>
+
+</div>
+
+<hr />
+
+<div class="container my-4">
+  <h2 class="text-primary mb-4">Lista de productos</h2>
+
+  <div class="row g-4">
+    <div class="col-md-3" *ngFor="let p of productos">
+      <div class="card h-100 shadow-sm">
+        <img [src]="p.img" [alt]="p.nombre" class="card-img" />
+        <div class="card-body">
+          <h5 class="card-title">{{ p.nombre }}</h5>
+          <p class="card-text">
+            <span
+              [ngStyle]="{
+                color: p.stock > 0 ? 'green' : 'red',
+                'font-size': '16px'
+              }"
+            >
+              {{ p.precio | currency : "USD" }}
+            </span>
+          </p>
+
+          <!-- Stock -->
+          <p>
+            <span *ngIf="p.stock > 0" class="badge bg-success">En stock</span>
+            <span *ngIf="p.stock === 0" class="badge bg-danger">Agotado</span>
+          </p>
+
+          <button
+            class="btn w-100"
+            [disabled]="p.stock === 0"
+            [ngClass]="{
+              'btn-primary': p.stock > 0,
+              'btn-danger': !p.stock
+            }"
+          >
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <h3 class="text-center">Ejemplos de Bootstrap</h3>
+  <div class="d-flex justify-content-center align-items-center gap-3 my-3">
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn btn-secondary">Secondary</button>
+    <button type="button" class="btn btn-success">Success</button>
+    <button type="button" class="btn btn-danger">Danger</button>
+    <button type="button" class="btn btn-warning">Warning</button>
+    <button type="button" class="btn btn-info">Info</button>
+    <button type="button" class="btn btn-light">Light</button>
+    <button type="button" class="btn btn-dark">Dark</button>
+
+    <button type="button" class="btn btn-link">Link</button>
+  </div>
+</div>
